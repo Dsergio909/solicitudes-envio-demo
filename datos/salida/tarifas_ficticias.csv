@@ -1,0 +1,11 @@
+﻿# DATOS FICTICIOS — Copia de muestra pública sin información real del sistema en uso.
+Tipo de envío;Zona;Tarifa unitaria (COP);Peso estándar (kg);Largo (cm);Ancho (cm);Alto (cm)
+Documento;Zona 1;10000;1;30;22;2
+Documento;Zona 2;12000;1;30;22;2
+Documento;Zona 3;15000;1;30;22;2
+Paquete;Zona 1;18000;5;30;25;15
+Paquete;Zona 2;22000;5;30;25;15
+Paquete;Zona 3;28000;5;30;25;15
+Caja;Zona 1;35000;30;50;40;35
+Caja;Zona 2;45000;30;50;40;35
+Caja;Zona 3;55000;30;50;40;35

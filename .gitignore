@@ -1,0 +1,20 @@
+# Carpetas privadas y listas de validación externas (nunca subir al repo)
+_privado/
+lista_prohibida.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Copias temporales y archivos bloqueados de Excel
+~$*.xlsx
+copia_*.xlsx
+*.tmp
+*.bak
+*.log
+_tmp*/
