@@ -124,7 +124,7 @@ This repository demonstrates an operations workflow connecting **Microsoft Forms
 
 ## Problem it solves
 
-In daily operations, shipping requests arrived in unstructured messages and every waybill had to be assembled manually in the carrier portal—looking up city, address, weight, and rate one by one. Multi-store requests had to be split by hand and pending items tracked separately.
+In daily operations, shipping requests arrived in unstructured messages and every waybill had to be assembled manually in the carrier portal, looking up city, address, weight, and rate one by one. Multi-store requests had to be split by hand and pending items tracked separately.
 
 This workflow replaces that manual handling:
 - Requests arrive through a structured form supporting up to 3 stores per submission.
@@ -203,4 +203,4 @@ During live testing, Microsoft Forms inserted a new column in the middle of the 
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE).
