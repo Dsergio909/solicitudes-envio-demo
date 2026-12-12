@@ -4,7 +4,7 @@
 
 # Sistema de solicitudes de envío (copia de muestra)
 
-Repositorio demostrativo de un flujo operativo que conecta **Microsoft Forms**, **Excel en línea** (con fórmulas dinámicas y un **Office Script** en TypeScript) y **Power BI** (9 indicadores). Esta muestra trae el libro de Excel con la hoja `BaseBI` que alimenta el tablero; el archivo de Power BI de muestra se agrega en una versión siguiente. Todos los nombres de tiendas, direcciones, teléfonos, tarifas, respuestas e histórico son 100 % ficticios y se generan con semilla fija.
+Repositorio demostrativo de un flujo operativo que conecta **Microsoft Forms**, **Excel en línea** (con fórmulas clásicas que se recalculan solas y un **Office Script** en TypeScript) y **Power BI** (9 indicadores). Esta muestra trae el libro de Excel con la hoja `BaseBI` que alimenta el tablero; el archivo de Power BI de muestra se agrega en una versión siguiente. Todos los nombres de tiendas, direcciones, teléfonos, tarifas, respuestas e histórico son 100 % ficticios y se generan con semilla fija.
 
 ## Qué problema resuelve
 
@@ -12,7 +12,7 @@ En la operación diaria, los pedidos de envío llegaban sueltos por distintos me
 
 Con este flujo:
 - Cada solicitud entra estructurada desde un formulario (con hasta 3 tiendas por envío).
-- El libro de Excel expande automáticamente 1 fila por tienda, excluye respuestas de prueba sin borrarlas y calcula ciudad, zona, peso (incluyendo peso volumétrico 30 para cajas) y tarifa.
+- El libro de Excel expande automáticamente 1 fila por tienda, excluye respuestas de prueba sin borrarlas y calcula ciudad, zona, peso (incluyendo un peso volumétrico fijo de 30 kg para cajas) y tarifa.
 - La hoja `Gestion Masiva` entrega a la izquierda una plantilla genérica de 13 columnas lista para carga masiva y a la derecha el control operativo: guía manual, jornada con corte a las 12:00, estado (`Pendiente` / `Completada`) y observación automática (`Pendiente hoy`, `Pendiente envío después de corte`, `Pendiente de día anterior`).
 - Un botón de Office Script congela la fecha atendida en las filas completadas que aún no la tienen.
 - La hoja `BaseBI` consolida 9 indicadores y une la operación actual con el histórico manual para comparar antes y después en Power BI.
@@ -68,7 +68,7 @@ py -3.12 excel/verificar_con_excel.py
 | `Por tienda` | Normalización | Expansión a 1 fila por tienda, lectura por título (`MATCH`/`INDEX` sobre `$2:$2`) y exclusión de pruebas sin borrar filas. |
 | `Directorio` | Catálogo | 20 tiendas ficticias (`Tienda Centro 01`...`Tienda Bulevar 20`), direcciones `Calle Ficticia` y teléfono `300 000 0000`. |
 | `Ciudades` | Catálogo | 10 ciudades de Colombia clasificadas en 3 zonas tarifarias (`Zona 1`, `Zona 2`, `Zona 3`). |
-| `Tarifas` | Catálogo | Tarifas ficticias en pesos redondos por tipo (`Caja`, `Paquete`, `Documento`) y zona; `Caja` toma peso volumétrico `30` desde `Parametros`. |
+| `Tarifas` | Catálogo | Tarifas ficticias en pesos redondos por tipo (`Caja`, `Paquete`, `Documento`) y zona; `Caja` toma un peso volumétrico fijo de `30` kg desde `Parametros`. |
 | `Parametros` | Reglas | Hora de corte (`12:00`), pesos base, fecha de referencia reproducible y lista de `IDs excluidos`. |
 | `Calculo` | Motor | Cruce con `Directorio`, `Ciudades` y `Tarifas` usando fórmulas clásicas sin arreglos CSE ni funciones `_xlfn.`. |
 | `Gestion Masiva` | Operación | A la izquierda, plantilla genérica de 13 columnas; a la derecha, guía manual, jornada, estado (`Pendiente`/`Completada`) y observación automática. |
@@ -77,7 +77,7 @@ py -3.12 excel/verificar_con_excel.py
 
 ## Qué se rompió y cómo se arregló
 
-Durante las pruebas con el formulario real, Microsoft Forms insertó una columna nueva en medio de la tabla de `Respuestas`. Cualquier fórmula que apuntaba por letra fija de columna (por ejemplo `Respuestas!H3` o un desplazamiento rígido) se corrió una posición y empezó a mezclar tienda, tipo de envío y unidades.
+Durante las pruebas con el formulario real, Microsoft Forms insertó una columna nueva en medio de la tabla de `Respuestas`. Toda fórmula que apuntaba por letra fija de columna (por ejemplo `Respuestas!H3` o un desplazamiento rígido) se corrió una posición y empezó a mezclar tienda, tipo de envío y unidades.
 
 **Cómo se arregló:**
 - En `Por tienda`, ninguna fórmula usa letras fijas de columna sobre `Respuestas`.
@@ -120,7 +120,7 @@ solicitudes-envio-demo/
 
 **Independent project built for a real user. This is a public sample with synthetic data: it contains nothing from the live system.**
 
-This repository demonstrates an operations workflow connecting **Microsoft Forms**, **Excel Online** (live formulas + a TypeScript **Office Script**), and **Power BI** (9 KPIs). This sample ships the Excel workbook with the `BaseBI` sheet that feeds the dashboard; a sample Power BI file comes in a later version. Every store name, address, phone number, tariff, form response, and historical record is 100% synthetic and deterministically generated from a fixed seed.
+This repository demonstrates an operations workflow connecting **Microsoft Forms**, **Excel Online** (live formulas + a TypeScript **Office Script**), and **Power BI** (9 KPIs). This sample ships the Excel workbook with the `BaseBI` sheet that feeds the dashboard; a sample Power BI file comes in a later version. Every store name, address, phone number, rate, form response, and historical record is 100% synthetic and deterministically generated from a fixed seed.
 
 ## Problem it solves
 
@@ -128,7 +128,7 @@ In daily operations, shipping requests arrived in unstructured messages and ever
 
 This workflow replaces that manual handling:
 - Requests arrive through a structured form supporting up to 3 stores per submission.
-- Excel expands each submission into 1 row per store, filters out test IDs without deleting rows, and computes city, zone, weight (volumetric weight `30` for boxes), and tariff.
+- Excel expands each submission into 1 row per store, filters out test IDs without deleting rows, and computes city, zone, weight (a fixed volumetric weight of `30` kg for boxes), and rate.
 - `Gestion Masiva` places a generic 13-column bulk-upload template on the left and operational tracking on the right: manual waybill number, shift (`Mañana`/`Tarde` with a `12:00` cutoff), status (`Pendiente`/`Completada`), and automatic alert (`Pendiente hoy`, `Pendiente envío después de corte`, `Pendiente de día anterior`).
 - An Office Script button stamps a fixed completion date (`Fecha atendida`) on rows marked `Completada` that do not yet have one.
 - `BaseBI` computes 9 KPIs and combines live shipments with 300 manual historical records for before/after comparison in Power BI.
@@ -181,8 +181,8 @@ py -3.12 excel/verificar_con_excel.py
 | :--- | :--- | :--- |
 | `LEEME` | Overview | Synthetic-data notice, end-to-end flow, and sheet catalog. |
 | `Respuestas` | Input | 40 synthetic form responses from the last 3 weeks (1–3 stores each; 3 test submissions). |
-| `Por tienda` | Unpivot | Expands to 1 row per store, looks up columns by header title (`MATCH`/`INDEX` on `$2:$2`), excludes test IDs cleanly. |
-| `Directorio` | Master data | 20 fictional stores (`Tienda Centro 01`..`Tienda Bulevar 20`), `Calle Ficticia` addresses, phone `300 000 0000`. |
+| `Por tienda` | Unpivot | Expands to 1 row per store, looks up columns by header title (`MATCH`/`INDEX` on `$2:$2`), excludes test IDs without deleting rows. |
+| `Directorio` | Master data | 20 fictional stores (`Tienda Centro 01`…`Tienda Bulevar 20`), `Calle Ficticia` addresses, phone `300 000 0000`. |
 | `Ciudades` | Master data | 10 Colombian cities grouped into 3 tariff zones (`Zona 1`, `Zona 2`, `Zona 3`). |
 | `Tarifas` | Master data | Round synthetic COP rates by shipment type (`Caja`, `Paquete`, `Documento`) and zone; `Caja` links to volumetric weight `30` in `Parametros`. |
 | `Parametros` | Config | `12:00` shift cutoff, base weights, reproducible demo reference date, and `IDs excluidos` list. |
