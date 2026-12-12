@@ -183,8 +183,8 @@ py -3.12 excel/verificar_con_excel.py
 | `Respuestas` | Input | 40 synthetic form responses from the last 3 weeks (1–3 stores each; 3 test submissions). |
 | `Por tienda` | Unpivot | Expands to 1 row per store, looks up columns by header title (`MATCH`/`INDEX` on `$2:$2`), excludes test IDs without deleting rows. |
 | `Directorio` | Master data | 20 fictional stores (`Tienda Centro 01`…`Tienda Bulevar 20`), `Calle Ficticia` addresses, phone `300 000 0000`. |
-| `Ciudades` | Master data | 10 Colombian cities grouped into 3 tariff zones (`Zona 1`, `Zona 2`, `Zona 3`). |
-| `Tarifas` | Master data | Round synthetic COP rates by shipment type (`Caja`, `Paquete`, `Documento`) and zone; `Caja` links to volumetric weight `30` in `Parametros`. |
+| `Ciudades` | Master data | 10 Colombian cities grouped into 3 rate zones (`Zona 1`, `Zona 2`, `Zona 3`). |
+| `Tarifas` | Master data | Round synthetic COP rates by shipment type (`Caja`, `Paquete`, `Documento`) and zone; `Caja` takes a fixed volumetric weight of `30` kg from `Parametros`. |
 | `Parametros` | Config | `12:00` shift cutoff, base weights, reproducible demo reference date, and `IDs excluidos` list. |
 | `Calculo` | Engine | Joins `Directorio`, `Ciudades`, and `Tarifas` using classic non-CSE, non-`_xlfn.` formulas. |
 | `Gestion Masiva` | Operations | Left: generic 13-column carrier upload template; right: manual waybill, shift, status (`Pendiente`/`Completada`), and automatic alert. |
