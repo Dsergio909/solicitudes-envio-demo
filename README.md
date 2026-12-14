@@ -20,7 +20,7 @@ Con este flujo:
 ## Contexto del proceso
 
 - Trabajo de 2 semanas junto con la usuaria (pruebas desde el 8-nov-2026).
-- 11 versiones del Excel hasta estabilizar reglas y validaciones.
+- Cada cambio al libro real se hizo con un Office Script: respaldo, prueba en una copia, paso al libro real y auditoría de solo lectura.
 - En uso real desde el 23-nov-2026.
 - Rol: dirigí el diseño funcional y la construcción con herramientas de IA (Claude Code y Antigravity), definí la arquitectura del libro y audité cada versión contra los datos con la usuaria. El código lo escribió la IA bajo mi dirección.
 
@@ -136,7 +136,7 @@ This workflow replaces that manual handling:
 ## Process context
 
 - 2 weeks of iterative work with the user (testing started Nov 8, 2026).
-- 11 Excel workbook versions until rules and validations stabilized.
+- Every change to the live workbook was made with an Office Script: backup, test on a copy, apply to the live workbook, and a read-only audit.
 - In real daily use since Nov 23, 2026.
 - Role: I directed the functional design and the build with AI tools (Claude Code and Antigravity), defined the workbook architecture, and audited every version against the data with the user. The AI wrote the code under my direction.
 
